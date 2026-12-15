@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Proposition 5.2. Fix d≥2. There exists a constant νd >0 such that, for all sufficiently\nlarge k,\nad(k) ≤e−νdk|G(d+1)\nk |.",
+      "id": "corecount",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∃ ν : ℝ, 0 < ν ∧ ∃ N : ℕ, ∀ k ≥ N,\n    (coreCount d k : ℝ) ≤ Real.exp (-ν * k) * graphCount d k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5e18aa729a752a6ee710327fbff5e961d0b65574",
+  "reading": {
+    "en": {
+      "contribution": "The core atomic families have an exponential deficit against the graph count.",
+      "credit": "Dubin and Peled prove Proposition 5.2 using the estimates in Appendix A.",
+      "motivation": "The estimate compares the two counts on the same labelled vertex set.",
+      "statement": "There is $\\nu>0$ such that $a_d(k)\\le e^{-\\nu k}g_d(k)$ for all sufficiently large $k$.",
+      "title": "Exponential deficit of core atomic families"
+    },
+    "zh": {
+      "contribution": "核心原子族与指定图类的数量有指数差距。",
+      "credit": "Dubin 和 Peled 利用附录 A 的估计证明命题 5.2。",
+      "motivation": "在同一带标号顶点集上比较两类对象的数量。",
+      "statement": "存在 $\\nu>0$，使充分大的 $k$ 均满足 $a_d(k)\\le e^{-\\nu k}g_d(k)$。",
+      "title": "核心原子族数量的指数差距"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FF7-CoreAtomicFamiliesExponentialDeficit",
+  "review_scope": {
+    "boundary_cases": "The threshold excludes small orders with impossible degrees.",
+    "correspondence": {
+      "conclusion": "There is $\\nu>0$ such that $a_d(k)\\le e^{-\\nu k}g_d(k)$ for all sufficiently large $k$.",
+      "correspondence": "Fin k gives fixed labels. Both ncard expressions count objects without quotienting by relabelling.",
+      "definitions": "Fix $d\\ge2$. On $d+1$ vertices the only atomic family consists of the full set. On larger sets it is a union of two atomic families on proper subsets covering the set and intersecting in $d$ vertices. On $[k]$ let $t_d(k)$ count atomic families and $a_d(k)$ those with each vertex in at least two members. Let $g_d(k)$ count labelled simple graphs on $[k]$ with $dk-\\binom{d+1}2$ edges and minimum degree at least $d+1$.",
+      "hypotheses": "Every vertex must occur twice or more in the family. The graph degree bound is imposed separately.",
+      "reviewer": "site-review-27tPcYylKcZCq-QwuRZYxtEYrfZi4uTIn_5I27f_Uts",
+      "scope": "p. 16, Proposition 5.2",
+      "source_statement": "Proposition 5.2. Fix d≥2. There exists a constant νd >0 such that, for all sufficiently\nlarge k,\nad(k) ≤e−νdk|G(d+1)\nk |."
+    },
+    "dependencies": "Finite sets, simple graphs, real exponential.",
+    "domains": "Labelled families of finite sets and undirected graphs.",
+    "nonvacuity": "The singleton family on d plus one vertices supplies the recursion base.",
+    "preparer": "site-publication-5e18aa729a752a6ee710327fbff5e961d0b65574",
+    "reviewer": "site-review-27tPcYylKcZCq-QwuRZYxtEYrfZi4uTIn_5I27f_Uts",
+    "source_sha256": "61ddef66652fce73d8e70b0d0bee0e7a24e69f93b6df48de022d80af5fe805fd",
+    "target_digest": "c465f84a27df6d79ce10df6d86c20055fbe55774958bf00ca494be0c82db0db0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "p. 16, Proposition 5.2",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled prove Proposition 5.2 using the estimates in Appendix A.",
+    "revision": "5e18aa729a752a6ee710327fbff5e961d0b65574",
+    "sha256": "61ddef66652fce73d8e70b0d0bee0e7a24e69f93b6df48de022d80af5fe805fd"
+  },
+  "source_digest": "61ddef66652fce73d8e70b0d0bee0e7a24e69f93b6df48de022d80af5fe805fd",
+  "sources": {
+    "README.md": {
+      "sha256": "61ddef66652fce73d8e70b0d0bee0e7a24e69f93b6df48de022d80af5fe805fd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\nvariable {α : Type} [DecidableEq α]\n\ninductive DubinPeled.Atomic (d : ℕ) : Finset α → Finset (Finset α) → Prop where\n  | leaf (V : Finset α) (size : V.card = d + 1) : DubinPeled.Atomic d V {V}\n  | split {U V : Finset α} {F H : Finset (Finset α)}\n      (left : DubinPeled.Atomic d U F) (right : DubinPeled.Atomic d V H)\n      (overlap : (U ∩ V).card = d) : DubinPeled.Atomic d (U ∪ V) (F ∪ H)\n\n\nnoncomputable def coreCount (d k : ℕ) : ℕ :=\n  ({F : Finset (Finset (Fin k)) | DubinPeled.Atomic d Finset.univ F ∧\n    ∀ v : Fin k, 2 ≤ (F.filter (v ∈ ·)).card} : Set _).ncard\n\nnoncomputable def graphCount (d k : ℕ) : ℕ :=\n  ({G : SimpleGraph (Fin k) | G.edgeSet.ncard = d*k - Nat.choose (d+1) 2 ∧\n    ∀ v, d+1 ≤ (G.neighborSet v).ncard} : Set _).ncard\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∃ ν : ℝ, 0 < ν ∧ ∃ N : ℕ, ∀ k ≥ N,\n    (coreCount d k : ℝ) ≤ Real.exp (-ν * k) * graphCount d k",
+    "state": "preparing",
+    "target_digest": "c465f84a27df6d79ce10df6d86c20055fbe55774958bf00ca494be0c82db0db0"
+  },
+  "target_id": "proposition"
+}
