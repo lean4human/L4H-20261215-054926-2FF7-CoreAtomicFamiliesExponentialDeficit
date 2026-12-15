@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "c465f84a27df6d79ce10df6d86c20055fbe55774958bf00ca494be0c82db0db0",
-      "source": {
-        "revision": "5e18aa729a752a6ee710327fbff5e961d0b65574",
-        "path": "README.md",
-        "sha256": "61ddef66652fce73d8e70b0d0bee0e7a24e69f93b6df48de022d80af5fe805fd",
-        "authors": [
-          "Oren Dubin",
-          "Yuval Peled"
-        ],
-        "locator": "p. 16, Proposition 5.2",
-        "prior_credit": "Dubin and Peled prove Proposition 5.2 using the estimates in Appendix A."
-      },
       "reading": {
         "en": {
           "statement": "There is $\\nu>0$ such that $a_d(k)\\le e^{-\\nu k}g_d(k)$ for all sufficiently large $k$.",
@@ -36,7 +23,44 @@
           "title": "核心原子族数量的指数差距",
           "value": "在同一带标号顶点集上比较两类对象的数量。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The threshold excludes small orders with impossible degrees.",
+        "correspondence": {
+          "conclusion": "There is $\\nu>0$ such that $a_d(k)\\le e^{-\\nu k}g_d(k)$ for all sufficiently large $k$.",
+          "correspondence": "Fin k gives fixed labels. Both ncard expressions count objects without quotienting by relabelling.",
+          "definitions": "Fix $d\\ge2$. On $d+1$ vertices the only atomic family consists of the full set. On larger sets it is a union of two atomic families on proper subsets covering the set and intersecting in $d$ vertices. On $[k]$ let $t_d(k)$ count atomic families and $a_d(k)$ those with each vertex in at least two members. Let $g_d(k)$ count labelled simple graphs on $[k]$ with $dk-\\binom{d+1}2$ edges and minimum degree at least $d+1$.",
+          "hypotheses": "Every vertex must occur twice or more in the family. The graph degree bound is imposed separately.",
+          "reviewer": "site-review-27tPcYylKcZCq-QwuRZYxtEYrfZi4uTIn_5I27f_Uts",
+          "scope": "p. 16, Proposition 5.2",
+          "source_statement": "Proposition 5.2. Fix d≥2. There exists a constant νd >0 such that, for all sufficiently\nlarge k,\nad(k) ≤e−νdk|G(d+1)\nk |."
+        },
+        "dependencies": "Finite sets, simple graphs, real exponential.",
+        "domains": "Labelled families of finite sets and undirected graphs.",
+        "evidence": {
+          "audit_sha256": "35bd1faf67ee9c54aa6c477cf0ea4c2310fb9d1623a87818b77891e8f3ce89b9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31ded49261364dd0315e5745d887caf7ed003bcb36558d237a8d52f641cacc0e"
+        },
+        "nonvacuity": "The singleton family on d plus one vertices supplies the recursion base.",
+        "preparer": "site-publication-5e18aa729a752a6ee710327fbff5e961d0b65574",
+        "reviewer": "site-review-27tPcYylKcZCq-QwuRZYxtEYrfZi4uTIn_5I27f_Uts",
+        "source_sha256": "61ddef66652fce73d8e70b0d0bee0e7a24e69f93b6df48de022d80af5fe805fd",
+        "target_digest": "c465f84a27df6d79ce10df6d86c20055fbe55774958bf00ca494be0c82db0db0"
+      },
+      "source": {
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 16, Proposition 5.2",
+        "path": "README.md",
+        "prior_credit": "Dubin and Peled prove Proposition 5.2 using the estimates in Appendix A.",
+        "revision": "5e18aa729a752a6ee710327fbff5e961d0b65574",
+        "sha256": "61ddef66652fce73d8e70b0d0bee0e7a24e69f93b6df48de022d80af5fe805fd"
+      },
+      "state": "ready",
+      "target_digest": "c465f84a27df6d79ce10df6d86c20055fbe55774958bf00ca494be0c82db0db0"
     }
   }
 }
