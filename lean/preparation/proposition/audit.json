@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest atom family on a simplex has incidence one at each label and is excluded by core atomicity.",
+      "clause": "corecount",
+      "conclusion": "The atomic-family count is bounded by the prescribed graph count multiplied by an exponentially decaying factor.",
+      "definitions": "The numerator counts atomic families where every label occurs twice or more, and the comparison class has fixed edge count and minimum degree.",
+      "dependencies": "The comparison needs the endpoint growth bounds in Appendix A and the strict inequality for their exponential rates.",
+      "hypotheses": "The class uses the same labelled vertex set for both sides and the dimension is held fixed through the limit.",
+      "nonvacuity": "The constrained graph count has positive asymptotic rate by Lemma A.3, so the denominator is positive eventually.",
+      "quantifiers": "For each dimension at least two there is a positive rate and the bound holds for every order beyond one threshold.",
+      "scope_and_credit": "Dubin and Peled prove Proposition 5.2 on pages seventeen and twenty through twenty-two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31ded49261364dd0315e5745d887caf7ed003bcb36558d237a8d52f641cacc0e",
+  "repository": "lean4human/L4H-20261215-054926-2FF7-CoreAtomicFamiliesExponentialDeficit",
+  "reviewer_operation": "site-review-27tPcYylKcZCq-QwuRZYxtEYrfZi4uTIn_5I27f_Uts",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "For each dimension at least two there is a positive rate and the bound holds for every order beyond one threshold. The atomic-family count is bounded by the prescribed graph count multiplied by an exponentially decaying factor. The comparison needs the endpoint growth bounds in Appendix A and the strict inequality for their exponential rates. Dubin and Peled prove Proposition 5.2 on pages seventeen and twenty through twenty-two.",
+  "source_digest": "61ddef66652fce73d8e70b0d0bee0e7a24e69f93b6df48de022d80af5fe805fd",
+  "target_id": "proposition"
+}
