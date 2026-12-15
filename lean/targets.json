@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FF7-CoreAtomicFamiliesExponentialDeficit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "c465f84a27df6d79ce10df6d86c20055fbe55774958bf00ca494be0c82db0db0",
+      "source": {
+        "revision": "5e18aa729a752a6ee710327fbff5e961d0b65574",
+        "path": "README.md",
+        "sha256": "61ddef66652fce73d8e70b0d0bee0e7a24e69f93b6df48de022d80af5fe805fd",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 16, Proposition 5.2",
+        "prior_credit": "Dubin and Peled prove Proposition 5.2 using the estimates in Appendix A."
+      },
+      "reading": {
+        "en": {
+          "statement": "There is $\\nu>0$ such that $a_d(k)\\le e^{-\\nu k}g_d(k)$ for all sufficiently large $k$.",
+          "title": "Exponential deficit of core atomic families",
+          "value": "The estimate compares the two counts on the same labelled vertex set."
+        },
+        "zh": {
+          "statement": "存在 $\\nu>0$，使充分大的 $k$ 均满足 $a_d(k)\\le e^{-\\nu k}g_d(k)$。",
+          "title": "核心原子族数量的指数差距",
+          "value": "在同一带标号顶点集上比较两类对象的数量。"
+        }
+      }
+    }
+  }
 }
